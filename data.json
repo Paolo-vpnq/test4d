@@ -1,0 +1,963 @@
+{
+  "dashboard": {
+    "stats": {
+      "total": 12,
+      "open": 7,
+      "in_progress": 0,
+      "completed": 1,
+      "closed": 4,
+      "avg_resolution_days": "4.5"
+    },
+    "activity": [
+      {
+        "task_id": "S424091756762497024",
+        "action": "assign",
+        "status": "Open",
+        "description": null,
+        "user_name": "Theodoros Molyvatos",
+        "user_email": "trmv@nne.com",
+        "timestamp": "2026-03-16 07:29:13.863000",
+        "subject": "Move-In Simulation for Piperack 02",
+        "building": "JF2"
+      },
+      {
+        "task_id": "S420198284536053760",
+        "action": "complete",
+        "status": null,
+        "description": "Move in simulation ready.\nPlease review the video.\nThe Piperack 01 can be moved in with all the stress pipes support sticking out of the original frame.",
+        "user_name": "Glenn Desmons",
+        "user_email": "qgnm@nne.com",
+        "timestamp": "2026-03-13 11:49:25.713000",
+        "subject": "Move-in simulation for Piperack 01",
+        "building": "JF2"
+      },
+      {
+        "task_id": "S422413819365556224",
+        "action": "assign",
+        "status": "Open",
+        "description": "Please simulate the move-in for the 02 parts of the piperack that will be pre-fab and simulate the constructability for the part that is Stick build. The Pre-fab parts can be moved-in before the tanks but the stick build part can only be constructed after the tanks are moved in. Please reach out to GVFR for further clarification, if needed.",
+        "user_name": "Gustavo Figueiredo",
+        "user_email": "gvfr@nne.com",
+        "timestamp": "2026-03-11 16:21:42.397000",
+        "subject": "Piperack 06",
+        "building": "JF2"
+      },
+      {
+        "task_id": "S422412014212612096",
+        "action": "assign",
+        "status": "Open",
+        "description": "After move in the part 1, parts 2 and 3 needs to be stick built. This simulation is needed to evaluate the constructability and take all necessaries actions to perform the work with safety and avoid damages to the tanks. Please reach out to GVFR and TRMV for clarification if needed.",
+        "user_name": "Gustavo Figueiredo",
+        "user_email": "gvfr@nne.com",
+        "timestamp": "2026-03-11 16:14:32.077000",
+        "subject": "Vertical piperack part 2 and 3",
+        "building": "JF2"
+      },
+      {
+        "task_id": "S422410054382125056",
+        "action": "assign",
+        "status": "Open",
+        "description": "We have 03 vertical piperacks. Each one is divided in 03 parts. \n\nWe need to simulate the move-in for the part 01 of the 03 piperacks.\n\nA new task will be opened to do a simulation for constructability for part 02 and 03.",
+        "user_name": "Gustavo Figueiredo",
+        "user_email": "gvfr@nne.com",
+        "timestamp": "2026-03-11 16:06:44.823000",
+        "subject": "Vertical piperacks",
+        "building": "JF2"
+      },
+      {
+        "task_id": "S422403775630671872",
+        "action": "assign",
+        "status": "Open",
+        "description": "Please align with TRMV about the construction sequence for steel structure.",
+        "user_name": "Gustavo Figueiredo",
+        "user_email": "gvfr@nne.com",
+        "timestamp": "2026-03-11 15:41:47.853000",
+        "subject": "Steel structure for piping above RO Stean Generators A and B",
+        "building": "JF2"
+      },
+      {
+        "task_id": "S422400822073098240",
+        "action": "assign",
+        "status": "Open",
+        "description": "Please, simulate the move-in according to the ppt strategy. Please include all branches welded. Please reach out to TRMV for further details.",
+        "user_name": "Gustavo Figueiredo",
+        "user_email": "gvfr@nne.com",
+        "timestamp": "2026-03-11 15:30:03.670000",
+        "subject": "Piperack 04",
+        "building": "JF2"
+      },
+      {
+        "task_id": "S419825486361788416",
+        "action": "approve",
+        "status": "closed",
+        "description": null,
+        "user_name": "Michael Kilkeary",
+        "user_email": "ymkk@nne.com",
+        "timestamp": "2026-03-10 13:53:33.973000",
+        "subject": "4D Move-In Request - JF2",
+        "building": "JF2"
+      },
+      {
+        "task_id": "S419828226894856192",
+        "action": "approve",
+        "status": "closed",
+        "description": null,
+        "user_name": "Michael Kilkeary",
+        "user_email": "ymkk@nne.com",
+        "timestamp": "2026-03-10 13:53:22.503000",
+        "subject": "4D Move-In Request - JF2",
+        "building": "JF2"
+      },
+      {
+        "task_id": "S419830977649442816",
+        "action": "approve",
+        "status": "closed",
+        "description": null,
+        "user_name": "Michael Kilkeary",
+        "user_email": "ymkk@nne.com",
+        "timestamp": "2026-03-10 13:53:11.283000",
+        "subject": "4D Move-In Request - JF2",
+        "building": "JF2"
+      }
+    ],
+    "pipeline": {
+      "new": 7,
+      "in_progress": 0,
+      "completed": 5
+    },
+    "workload": [
+      {
+        "name": "Michael Kilkeary",
+        "email": "ymkk@nne.com",
+        "task_count": 6
+      },
+      {
+        "name": "Farzad Aknooni",
+        "email": "zfda@nne.com",
+        "task_count": 0
+      },
+      {
+        "name": "vpnq",
+        "email": "vpnq@nne.com",
+        "task_count": 0
+      }
+    ]
+  },
+  "requests": [
+    {
+      "task_id": "S424091756762497024",
+      "subject": "Move-In Simulation for Piperack 02",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Theodoros Molyvatos",
+      "requester_email": "trmv@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-16 07:29:13.863000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S424091756762497024/deepLink"
+    },
+    {
+      "task_id": "S422413819365556224",
+      "subject": "Piperack 06",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-11 16:21:42.397000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S422413819365556224/deepLink"
+    },
+    {
+      "task_id": "S422412014212612096",
+      "subject": "Vertical piperack part 2 and 3",
+      "type": "4D Simulation Request",
+      "sim_type": "4D Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-11 16:14:32.077000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S422412014212612096/deepLink"
+    },
+    {
+      "task_id": "S422410054382125056",
+      "subject": "Vertical piperacks",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-11 16:06:44.823000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S422410054382125056/deepLink"
+    },
+    {
+      "task_id": "S422403775630671872",
+      "subject": "Steel structure for piping above RO Stean Generators A and B",
+      "type": "4D Simulation Request",
+      "sim_type": "4D Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-11 15:41:47.853000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S422403775630671872/deepLink"
+    },
+    {
+      "task_id": "S422400822073098240",
+      "subject": "Piperack 04",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Yellow",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-11 15:30:03.670000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S422400822073098240/deepLink"
+    },
+    {
+      "task_id": "S420198284536053760",
+      "subject": "Move-in simulation for Piperack 01",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Completed",
+      "priority": "Green",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Gustavo Figueiredo",
+      "assignee_email": "gvfr@nne.com",
+      "building": "JF2",
+      "created": "2026-03-05 13:37:57.673000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S420198284536053760/deepLink"
+    },
+    {
+      "task_id": "S419833727506448384",
+      "subject": "4D Simulation Request - JF2",
+      "type": "4D Simulation Request",
+      "sim_type": "4D Simulation",
+      "status": "closed",
+      "derived_status": "Closed",
+      "priority": "Red",
+      "requester_name": "Michael Kilkeary",
+      "requester_email": "ymkk@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-04 13:29:20.637000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S419833727506448384/deepLink"
+    },
+    {
+      "task_id": "S419830977649442816",
+      "subject": "4D Move-In Request - JF2",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "closed",
+      "derived_status": "Closed",
+      "priority": "Red",
+      "requester_name": "Michael Kilkeary",
+      "requester_email": "ymkk@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-04 13:18:24.973000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S419830977649442816/deepLink"
+    },
+    {
+      "task_id": "S419828226894856192",
+      "subject": "4D Move-In Request - JF2",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "closed",
+      "derived_status": "Closed",
+      "priority": "Red",
+      "requester_name": "Michael Kilkeary",
+      "requester_email": "ymkk@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-04 13:07:29.183000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S419828226894856192/deepLink"
+    },
+    {
+      "task_id": "S419825486361788416",
+      "subject": "4D Move-In Request - JF2",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "closed",
+      "derived_status": "Closed",
+      "priority": "Red",
+      "requester_name": "Michael Kilkeary",
+      "requester_email": "ymkk@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-04 12:56:35.773000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S419825486361788416/deepLink"
+    },
+    {
+      "task_id": "S419822712051990528",
+      "subject": "4D Move-In Request - JF2",
+      "type": "4D Simulation Request 1.0",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Michael Kilkeary",
+      "requester_email": "ymkk@nne.com",
+      "assignee_name": "bhusan golay",
+      "assignee_email": "bugo@nne.com",
+      "building": "JF2",
+      "created": "2026-03-04 12:45:34.327000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S419822712051990528/deepLink"
+    }
+  ],
+  "details": {
+    "S424091756762497024": {
+      "task_id": "S424091756762497024",
+      "subject": "Move-In Simulation for Piperack 02",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Theodoros Molyvatos",
+      "requester_email": "trmv@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-16 07:29:13.863000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S424091756762497024/deepLink",
+      "custom_fields": {
+        "4D SIM Request Type": "Move-in Simulation",
+        "Equipment moving in? (Name or Element ID)": "Piperack 02",
+        "Is there a Lifting Plan? (if yes, attach below)": "Yes",
+        "Is there a move-in-path(s) created? (If yes, attach below)": "Yes",
+        "LIfting Equipment Used": "Forklift",
+        "Move-in Date": "2026-11-12",
+        "Priority Level": "Red"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": null,
+          "user_name": "Theodoros Molyvatos",
+          "user_email": "trmv@nne.com",
+          "timestamp": "2026-03-16 07:29:13.863000"
+        }
+      ]
+    },
+    "S422413819365556224": {
+      "task_id": "S422413819365556224",
+      "subject": "Piperack 06",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-11 16:21:42.397000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S422413819365556224/deepLink",
+      "custom_fields": {
+        "4D SIM Request Type": "Move-in Simulation",
+        "Equipment moving in? (Name or Element ID)": "Piperack 06",
+        "Is there a Lifting Plan? (if yes, attach below)": "Yes",
+        "Is there a move-in-path(s) created? (If yes, attach below)": "Yes",
+        "LIfting Equipment Used": "Mobile crane",
+        "Move-in Date": "2027-02-11",
+        "Priority Level": "Red"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": "Please simulate the move-in for the 02 parts of the piperack that will be pre-fab and simulate the constructability for the part that is Stick build. The Pre-fab parts can be moved-in before the tanks but the stick build part can only be constructed after the tanks are moved in. Please reach out to GVFR for further clarification, if needed.",
+          "user_name": "Gustavo Figueiredo",
+          "user_email": "gvfr@nne.com",
+          "timestamp": "2026-03-11 16:21:42.397000"
+        }
+      ]
+    },
+    "S422412014212612096": {
+      "task_id": "S422412014212612096",
+      "subject": "Vertical piperack part 2 and 3",
+      "type": "4D Simulation Request",
+      "sim_type": "4D Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-11 16:14:32.077000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S422412014212612096/deepLink",
+      "custom_fields": {
+        "4D SIM End Date": "2027-01-29",
+        "4D SIM Request Type": "4D Simulation",
+        "4D SIM Start Date": "2026-12-16",
+        "Describe Camera Location (Please upload a screenshot from Dalux)": "Vertical piperacks",
+        "Priority Level": "Red",
+        "Schedule": "Actual",
+        "Show all elements installed at time of simulation": "Yes"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": "After move in the part 1, parts 2 and 3 needs to be stick built. This simulation is needed to evaluate the constructability and take all necessaries actions to perform the work with safety and avoid damages to the tanks. Please reach out to GVFR and TRMV for clarification if needed.",
+          "user_name": "Gustavo Figueiredo",
+          "user_email": "gvfr@nne.com",
+          "timestamp": "2026-03-11 16:14:32.077000"
+        }
+      ]
+    },
+    "S422410054382125056": {
+      "task_id": "S422410054382125056",
+      "subject": "Vertical piperacks",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-11 16:06:44.823000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S422410054382125056/deepLink",
+      "custom_fields": {
+        "4D SIM Request Type": "Move-in Simulation",
+        "Equipment moving in? (Name or Element ID)": "Vertical piperack part 1",
+        "Is there a Lifting Plan? (if yes, attach below)": "Yes",
+        "Is there a move-in-path(s) created? (If yes, attach below)": "Yes",
+        "LIfting Equipment Used": "Mobile crane",
+        "Move-in Date": "2026-12-14",
+        "Priority Level": "Red"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": "We have 03 vertical piperacks. Each one is divided in 03 parts. \n\nWe need to simulate the move-in for the part 01 of the 03 piperacks.\n\nA new task will be opened to do a simulation for constructability for part 02 and 03.",
+          "user_name": "Gustavo Figueiredo",
+          "user_email": "gvfr@nne.com",
+          "timestamp": "2026-03-11 16:06:44.823000"
+        }
+      ]
+    },
+    "S422403775630671872": {
+      "task_id": "S422403775630671872",
+      "subject": "Steel structure for piping above RO Stean Generators A and B",
+      "type": "4D Simulation Request",
+      "sim_type": "4D Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-11 15:41:47.853000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S422403775630671872/deepLink",
+      "custom_fields": {
+        "4D SIM End Date": "2027-01-28",
+        "4D SIM Request Type": "4D Simulation",
+        "4D SIM Start Date": "2027-01-07",
+        "Describe Camera Location (Please upload a screenshot from Dalux)": "around ROSG",
+        "Other": "Scenario given by TRMV",
+        "Priority Level": "Red",
+        "Schedule": "Other",
+        "Show all elements installed at time of simulation": "Yes"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": "Please align with TRMV about the construction sequence for steel structure.",
+          "user_name": "Gustavo Figueiredo",
+          "user_email": "gvfr@nne.com",
+          "timestamp": "2026-03-11 15:41:47.853000"
+        }
+      ]
+    },
+    "S422400822073098240": {
+      "task_id": "S422400822073098240",
+      "subject": "Piperack 04",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Yellow",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-11 15:30:03.670000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S422400822073098240/deepLink",
+      "custom_fields": {
+        "4D SIM Request Type": "Move-in Simulation",
+        "Equipment moving in? (Name or Element ID)": "Piperack 04",
+        "Is there a Lifting Plan? (if yes, attach below)": "Yes",
+        "Is there a move-in-path(s) created? (If yes, attach below)": "Yes",
+        "LIfting Equipment Used": "Forklift",
+        "Move-in Date": "2026-11-12",
+        "Priority Level": "Yellow"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": "Please, simulate the move-in according to the ppt strategy. Please include all branches welded. Please reach out to TRMV for further details.",
+          "user_name": "Gustavo Figueiredo",
+          "user_email": "gvfr@nne.com",
+          "timestamp": "2026-03-11 15:30:03.670000"
+        }
+      ]
+    },
+    "S420198284536053760": {
+      "task_id": "S420198284536053760",
+      "subject": "Move-in simulation for Piperack 01",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Completed",
+      "priority": "Green",
+      "requester_name": "Gustavo Figueiredo",
+      "requester_email": "gvfr@nne.com",
+      "assignee_name": "Gustavo Figueiredo",
+      "assignee_email": "gvfr@nne.com",
+      "building": "JF2",
+      "created": "2026-03-05 13:37:57.673000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S420198284536053760/deepLink",
+      "custom_fields": {
+        "4D SIM Request Type": "Move-in Simulation",
+        "Equipment moving in? (Name or Element ID)": "Piperack 01",
+        "If no, describe the lifting plan you like to visualize": "role in and lift to final position",
+        "Is there a Lifting Plan? (if yes, attach below)": "No",
+        "Is there a move-in-path(s) created? (If yes, attach below)": "Yes",
+        "LIfting Equipment Used": "Machinery skate",
+        "Move-in Date": "2026-10-30",
+        "Priority Level": "Green"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": "NA",
+          "user_name": "Gustavo Figueiredo",
+          "user_email": "gvfr@nne.com",
+          "timestamp": "2026-03-05 13:37:57.673000"
+        },
+        {
+          "action": "complete",
+          "status": null,
+          "description": "Move in simulation ready.\nPlease review the video.\nThe Piperack 01 can be moved in with all the stress pipes support sticking out of the original frame.",
+          "user_name": "Glenn Desmons",
+          "user_email": "qgnm@nne.com",
+          "timestamp": "2026-03-13 11:49:25.713000"
+        }
+      ]
+    },
+    "S419833727506448384": {
+      "task_id": "S419833727506448384",
+      "subject": "4D Simulation Request - JF2",
+      "type": "4D Simulation Request",
+      "sim_type": "4D Simulation",
+      "status": "closed",
+      "derived_status": "Closed",
+      "priority": "Red",
+      "requester_name": "Michael Kilkeary",
+      "requester_email": "ymkk@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-04 13:29:20.637000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S419833727506448384/deepLink",
+      "custom_fields": {
+        "4D SIM End Date": "2027-06-30",
+        "4D SIM Request Type": "4D Simulation",
+        "4D SIM Start Date": "2025-09-07",
+        "Describe Camera Location (Please upload a screenshot from Dalux)": "See below screenshot",
+        "Priority Level": "Red",
+        "Schedule": "Baseline",
+        "Show all elements installed at time of simulation": "Yes"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": "Facade cut view of entire JF2 project.",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 13:29:20.637000"
+        },
+        {
+          "action": "complete",
+          "status": null,
+          "description": "Ready for review / approval \n\nFile to large - Please view it here by cutting and pasting it into browser\n\nhttps://nnepharmaplan.sharepoint.com/:v:/r/sites/IM3JF/Shared%20Documents/General/200_Management/240_CONM/Time%20schedule%20W%26S%20(JF2)/4D_Planner%20Coordination/4D%20simulation/Simulation/JF2_Export%20Number%203.mp4?csf=1&web=1&e=dJNRef",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 13:45:03.053000"
+        },
+        {
+          "action": "update",
+          "status": null,
+          "description": null,
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 18:38:14.807000"
+        },
+        {
+          "action": "assign",
+          "status": null,
+          "description": null,
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 18:38:24.207000"
+        },
+        {
+          "action": "complete",
+          "status": null,
+          "description": null,
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 18:38:32.080000"
+        },
+        {
+          "action": "approve",
+          "status": "closed",
+          "description": null,
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-10 13:52:22.287000"
+        }
+      ]
+    },
+    "S419830977649442816": {
+      "task_id": "S419830977649442816",
+      "subject": "4D Move-In Request - JF2",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "closed",
+      "derived_status": "Closed",
+      "priority": "Red",
+      "requester_name": "Michael Kilkeary",
+      "requester_email": "ymkk@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-04 13:18:24.973000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S419830977649442816/deepLink",
+      "custom_fields": {
+        "4D SIM Request Type": "Move-in Simulation",
+        "Equipment moving in? (Name or Element ID)": "Vertical Pipe Rack",
+        "Final Destination (Room)": "Tank Hall",
+        "If no, describe the lifting plan you like to visualize": "Please figure this out",
+        "If no, describe the path(s)": "Move in through opening 0.1",
+        "Is there a Lifting Plan? (if yes, attach below)": "No",
+        "Is there a move-in-path(s) created? (If yes, attach below)": "No",
+        "LIfting Equipment Used": "Mobile crane",
+        "Move-in Date": "2027-01-01",
+        "Priority Level": "Red"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": "As above",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 13:18:24.973000"
+        },
+        {
+          "action": "complete",
+          "status": null,
+          "description": "Ready for review/approval.\n File too large to upload to Dalux. Please copy and paste this URL address into your browser:\n\nhttps://nnepharmaplan.sharepoint.com/:v:/r/sites/IM3JF/Shared%20Documents/General/200_Management/240_CONM/Time%20schedule%20W%26S%20(JF2)/4D_Planner%20Coordination/4D%20simulation/Move%20in%20Simulation/Vertical%20Piperacks%20Move%20in.mp4?csf=1&web=1&e=FbHScO",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 13:19:30.077000"
+        },
+        {
+          "action": "assign",
+          "status": null,
+          "description": "Add link",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 18:36:59.697000"
+        },
+        {
+          "action": "complete",
+          "status": null,
+          "description": null,
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 18:37:59.770000"
+        },
+        {
+          "action": "approve",
+          "status": "closed",
+          "description": null,
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-10 13:53:11.283000"
+        }
+      ]
+    },
+    "S419828226894856192": {
+      "task_id": "S419828226894856192",
+      "subject": "4D Move-In Request - JF2",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "closed",
+      "derived_status": "Closed",
+      "priority": "Red",
+      "requester_name": "Michael Kilkeary",
+      "requester_email": "ymkk@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-04 13:07:29.183000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S419828226894856192/deepLink",
+      "custom_fields": {
+        "4D SIM Request Type": "Move-in Simulation",
+        "Equipment moving in? (Name or Element ID)": "Tank 106a",
+        "Final Destination (Room)": "Tank Hall",
+        "If no, describe the lifting plan you like to visualize": "RO 120a rolled in first, then RO 120b in second then RO 120c.\r\nPipe Rack 02 in next.\r\nRO Tank 106a then 106b second. \r\nRO Tank to be tilted from inside to allow for clearance through the opening. Will need to be held in position from second floor.",
+        "If no, describe the path(s)": "Move in through opening 2.2",
+        "Is there a Lifting Plan? (if yes, attach below)": "No",
+        "Is there a move-in-path(s) created? (If yes, attach below)": "No",
+        "LIfting Equipment Used": "Mobile crane",
+        "Move-in Date": "2026-11-12",
+        "Priority Level": "Red"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": "As above",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 13:07:29.183000"
+        },
+        {
+          "action": "complete",
+          "status": null,
+          "description": "Unable to attach the simulation video due to file size.\nPlease access the video here:  \n\nhttps://nnepharmaplan.sharepoint.com/:v:/r/sites/IM3JF/Shared%20Documents/General/200_Management/240_CONM/Time%20schedule%20W%26S%20(JF2)/4D_Planner%20Coordination/4D%20simulation/Move%20in%20Simulation/Tank%20Hall%20equipments%20Move%20in%20simulation.mp4?csf=1&web=1&e=uHVoFg\n\nCopy and paste the above URL address into your browser",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 13:12:48.660000"
+        },
+        {
+          "action": "assign",
+          "status": null,
+          "description": "attach video please",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 18:33:00.497000"
+        },
+        {
+          "action": "complete",
+          "status": null,
+          "description": "Saved in the ConM 4D Folder:\n\n002_Construction Management\n4D",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 18:36:18.500000"
+        },
+        {
+          "action": "approve",
+          "status": "closed",
+          "description": null,
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-10 13:53:22.503000"
+        }
+      ]
+    },
+    "S419825486361788416": {
+      "task_id": "S419825486361788416",
+      "subject": "4D Move-In Request - JF2",
+      "type": "4D Simulation Request",
+      "sim_type": "Move-in Simulation",
+      "status": "closed",
+      "derived_status": "Closed",
+      "priority": "Red",
+      "requester_name": "Michael Kilkeary",
+      "requester_email": "ymkk@nne.com",
+      "assignee_name": "Michael Kilkeary",
+      "assignee_email": "ymkk@nne.com",
+      "building": "JF2",
+      "created": "2026-03-04 12:56:35.773000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S419825486361788416/deepLink",
+      "custom_fields": {
+        "4D SIM Request Type": "Move-in Simulation",
+        "Equipment moving in? (Name or Element ID)": "Pipe Rack 08",
+        "Final Destination (Room)": "2.701",
+        "If no, describe the lifting plan you like to visualize": "In 4 section top part first",
+        "If no, describe the path(s)": "Move in through opening 2.5.",
+        "Is there a Lifting Plan? (if yes, attach below)": "No",
+        "Is there a move-in-path(s) created? (If yes, attach below)": "No",
+        "LIfting Equipment Used": "Mobile crane",
+        "Move-in Date": "2026-11-12",
+        "Priority Level": "Red"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": "as above",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 12:56:35.773000"
+        },
+        {
+          "action": "complete",
+          "status": null,
+          "description": "Simulation is ready for review",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 12:58:13.027000"
+        },
+        {
+          "action": "approve",
+          "status": "closed",
+          "description": "Approved",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 12:58:59.947000"
+        },
+        {
+          "action": "assign",
+          "status": "open",
+          "description": null,
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 18:31:57.740000"
+        },
+        {
+          "action": "complete",
+          "status": null,
+          "description": "Video now available",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 18:32:33.423000"
+        },
+        {
+          "action": "approve",
+          "status": "closed",
+          "description": null,
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-10 13:53:33.973000"
+        }
+      ]
+    },
+    "S419822712051990528": {
+      "task_id": "S419822712051990528",
+      "subject": "4D Move-In Request - JF2",
+      "type": "4D Simulation Request 1.0",
+      "sim_type": "Move-in Simulation",
+      "status": "Open",
+      "derived_status": "Open",
+      "priority": "Red",
+      "requester_name": "Michael Kilkeary",
+      "requester_email": "ymkk@nne.com",
+      "assignee_name": "bhusan golay",
+      "assignee_email": "bugo@nne.com",
+      "building": "JF2",
+      "created": "2026-03-04 12:45:34.327000",
+      "deep_link": "https://field.dalux.com/service/api/projects/6248985159/tasks/S419822712051990528/deepLink",
+      "custom_fields": {
+        "4D SIM Request Type": "Move-in Simulation",
+        "Equipment moving in? (Name or Element ID)": "Salt Tank",
+        "Final Destination (Room)": "NACL Room",
+        "If no, describe the lifting plan you like to visualize": "Come in on rolling platform.",
+        "If no, describe the path(s)": "Come in through move-in opening 0.4 - in to final position",
+        "Is there a Lifting Plan? (if yes, attach below)": "No",
+        "Is there a move-in-path(s) created? (If yes, attach below)": "No",
+        "LIfting Equipment Used": "Machinery skate",
+        "Move-in Date": "2026-11-12",
+        "Priority Level": "Red"
+      },
+      "timeline": [
+        {
+          "action": "assign",
+          "status": "Open",
+          "description": "As above",
+          "user_name": "Michael Kilkeary",
+          "user_email": "ymkk@nne.com",
+          "timestamp": "2026-03-04 12:45:34.327000"
+        }
+      ]
+    }
+  },
+  "overrides": {
+    "statuses": {},
+    "assignments": {},
+    "assignment_log": [
+      {
+        "task_id": "S424091756762497024",
+        "from": null,
+        "to": "zfda@nne.com",
+        "timestamp": "2026-03-17T12:43:58.656Z"
+      },
+      {
+        "task_id": "S424091756762497024",
+        "from": "zfda@nne.com",
+        "to": null,
+        "timestamp": "2026-03-17T12:44:20.413Z"
+      }
+    ]
+  },
+  "teamConfig": {
+    "members": [
+      {
+        "email": "zfda@nne.com",
+        "name": "Farzad Aknooni"
+      },
+      {
+        "email": "vpnq@nne.com",
+        "name": "vpnq"
+      },
+      {
+        "email": "ymkk@nne.com",
+        "name": "Michael Kilkeary"
+      }
+    ],
+    "_comment": "4D simulation team members. Only these people appear in the Team Workload widget. Edit names/emails as needed."
+  }
+}

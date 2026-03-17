@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#131E40">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>4D Platform</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon-192.svg">
+    <link rel="apple-touch-icon" href="./icon-192.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #131E40;
+            --red: #E32B50;
+            --dark-red: #8F1B32;
+            --sand: #D9D0BE;
+            --concrete: #A1A5B3;
+            --copper: #7BBE97;
+            --salt: #F0CDD4;
+            --mauve: #82274E;
+            --clay: #C49F85;
+            --heather: #583C66;
+            --gray: #F3F3F3;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Albert Sans", Arial, sans-serif; background: #f5f5f5; color: var(--blue); }
+
+        /* Nav */
+        .nav { position: sticky; top: 0; z-index: 100; background: var(--blue); color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 52px; }
+        .nav-logo { font-weight: 700; font-size: 16px; color: white; text-decoration: none; }
+        .nav-logo span { color: var(--red); }
+        .nav-tabs { display: flex; gap: 2px; }
+        .nav-tab { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 6px; transition: all 0.15s; cursor: pointer; border: none; background: none; }
+        .nav-tab.active, .nav-tab:hover { color: white; background: rgba(255,255,255,0.1); }
+
+        /* Main */
+        .app { padding: 16px; max-width: 900px; margin: 0 auto; }
+        .hidden { display: none !important; }
+
+        /* Loading */
+        .loading { text-align: center; padding: 60px 0; color: var(--concrete); }
+        .spinner { width: 28px; height: 28px; border: 3px solid var(--gray); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 10px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Cards */
+        .card { background: white; border-radius: 10px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+        .card-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--concrete); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+        .card-title .material-icons-round { font-size: 16px; }
+
+        /* KPI row */
+        .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+        .kpi { background: white; border-radius: 10px; padding: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+        .kpi-val { font-size: 26px; font-weight: 700; }
+        .kpi-val.red { color: var(--red); }
+        .kpi-val.green { color: var(--copper); }
+        .kpi-label { font-size: 11px; color: var(--concrete); font-weight: 500; text-transform: uppercase; letter-spacing: 0.3px; }
+
+        /* Activity feed */
+        .act-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--gray); cursor: pointer; }
+        .act-item:last-child { border-bottom: none; }
+        .act-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .act-icon.new { background: #e3f2fd; color: #1976d2; }
+        .act-icon.complete { background: #e8f5e9; color: #388e3c; }
+        .act-icon.approve { background: #fce4ec; color: var(--red); }
+        .act-icon.comment { background: #fff3e0; color: #f57c00; }
+        .act-icon .material-icons-round { font-size: 16px; }
+        .act-text { font-size: 13px; line-height: 1.4; }
+        .act-text strong { font-weight: 600; }
+        .act-time { font-size: 11px; color: var(--concrete); margin-top: 2px; }
+
+        /* Request list */
+        .req-item { display: flex; align-items: center; gap: 10px; padding: 12px; border-bottom: 1px solid var(--gray); cursor: pointer; }
+        .req-item:last-child { border-bottom: none; }
+        .req-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .req-dot.red { background: var(--red); }
+        .req-dot.green { background: var(--copper); }
+        .req-dot.na { background: var(--concrete); }
+        .req-info { flex: 1; min-width: 0; }
+        .req-subject { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .req-meta { font-size: 12px; color: var(--concrete); margin-top: 2px; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+        .badge.open { background: #e3f2fd; color: #1565c0; }
+        .badge.in-progress { background: #fff3e0; color: #e65100; }
+        .badge.completed { background: #e8f5e9; color: #2e7d32; }
+        .badge.closed { background: var(--gray); color: var(--concrete); }
+        .assign-badge { font-size: 11px; color: var(--concrete); font-style: italic; }
+        .assign-badge.assigned { color: var(--copper); font-style: normal; font-weight: 500; }
+
+        /* Detail page */
+        .detail-back { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--blue); cursor: pointer; margin-bottom: 12px; border: none; background: none; font-family: inherit; font-weight: 500; padding: 6px 10px; border-radius: 6px; }
+        .detail-back:hover { background: var(--gray); }
+        .detail-back .material-icons-round { font-size: 18px; }
+        .detail-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+        .detail-meta { font-size: 13px; color: var(--concrete); margin-bottom: 16px; }
+        .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .field-label { font-size: 11px; color: var(--concrete); text-transform: uppercase; letter-spacing: 0.3px; }
+        .field-value { font-size: 14px; font-weight: 500; margin-top: 2px; }
+
+        /* Controls */
+        .controls { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+        .ctrl-group { display: flex; flex-direction: column; gap: 4px; }
+        .ctrl-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; color: var(--concrete); }
+        .ctrl-select { padding: 8px 12px; border: 1px solid var(--sand); border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--blue); background: white; cursor: pointer; }
+        .ctrl-select:focus { outline: none; border-color: var(--blue); }
+
+        /* Timeline */
+        .tl-item { display: flex; gap: 10px; padding: 8px 0; }
+        .tl-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+        .tl-dot.assign { background: #1976d2; }
+        .tl-dot.complete { background: #388e3c; }
+        .tl-dot.approve { background: var(--red); }
+        .tl-dot.other { background: #f57c00; }
+        .tl-text { font-size: 13px; }
+        .tl-text strong { font-weight: 600; }
+        .tl-time { font-size: 11px; color: var(--concrete); }
+
+        /* People */
+        .person { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+        .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: white; flex-shrink: 0; }
+
+        /* Team */
+        .team-card { display: flex; align-items: center; gap: 12px; padding: 12px; }
+        .team-bar-bg { flex: 1; height: 6px; background: var(--gray); border-radius: 3px; }
+        .team-bar { height: 100%; border-radius: 3px; background: var(--blue); transition: width 0.3s; }
+        .team-count { font-size: 14px; font-weight: 700; min-width: 20px; text-align: right; }
+        .team-name { font-size: 14px; font-weight: 500; min-width: 120px; }
+
+        /* Notification banner */
+        .notif-banner { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); background: var(--copper); color: white; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 200; box-shadow: 0 4px 12px rgba(0,0,0,0.2); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        .notif-banner.show { opacity: 1; }
+
+        /* Search */
+        .search { width: 100%; padding: 10px 14px; border: 1px solid var(--sand); border-radius: 8px; font-family: inherit; font-size: 14px; margin-bottom: 12px; }
+        .search:focus { outline: none; border-color: var(--blue); }
+
+        /* Filter pills */
+        .pills { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
+        .pill { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid var(--sand); background: white; cursor: pointer; white-space: nowrap; font-family: inherit; color: var(--blue); }
+        .pill.active { background: var(--blue); color: white; border-color: var(--blue); }
+
+        /* Dalux link */
+        .dalux-btn { display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; background: var(--blue); color: white; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a class="nav-logo" href="#"><span>4D</span> Platform</a>
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-view="dashboard">Dashboard</button>
+            <button class="nav-tab" data-view="requests">Requests</button>
+            <button class="nav-tab" data-view="team">Team</button>
+        </div>
+    </nav>
+
+    <div class="app">
+        <div id="view-dashboard"></div>
+        <div id="view-requests" class="hidden"></div>
+        <div id="view-detail" class="hidden"></div>
+        <div id="view-team" class="hidden"></div>
+        <div id="loading" class="loading"><div class="spinner"></div><p>Loading...</p></div>
+    </div>
+
+    <div id="notif-banner" class="notif-banner"></div>
+
+<script>
+// ============================================================
+// App state
+// ============================================================
+let DATA = null;
+let currentView = 'dashboard';
+let currentFilter = 'all';
+let searchQuery = '';
+let swReg = null;
+
+// ============================================================
+// Boot
+// ============================================================
+(async () => {
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+        swReg = await navigator.serviceWorker.register('./sw.js');
+    }
+    // Request notification permission early
+    if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+    }
+    // Load data
+    const res = await fetch('./data.json');
+    DATA = await res.json();
+    // Hydrate local overrides from localStorage
+    const saved = localStorage.getItem('4d-overrides');
+    if (saved) {
+        const o = JSON.parse(saved);
+        if (o.assignments) {
+            for (const [taskId, email] of Object.entries(o.assignments)) {
+                applyAssignment(taskId, email);
+            }
+        }
+        if (o.statuses) {
+            for (const [taskId, status] of Object.entries(o.statuses)) {
+                applyStatus(taskId, status);
+            }
+        }
+    }
+    document.getElementById('loading').classList.add('hidden');
+    renderDashboard();
+    bindNav();
+})();
+
+// ============================================================
+// Navigation
+// ============================================================
+function bindNav() {
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            showView(tab.dataset.view);
+        });
+    });
+}
+
+function showView(name) {
+    currentView = name;
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === name));
+    ['dashboard', 'requests', 'detail', 'team'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== name);
+    });
+    if (name === 'dashboard') renderDashboard();
+    if (name === 'requests') renderRequests();
+    if (name === 'team') renderTeam();
+}
+
+// ============================================================
+// Dashboard
+// ============================================================
+function renderDashboard() {
+    const s = DATA.dashboard.stats;
+    const act = DATA.dashboard.activity;
+    const el = document.getElementById('view-dashboard');
+    el.innerHTML = `
+        <div class="kpi-row">
+            <div class="kpi"><div class="kpi-val">${s.total}</div><div class="kpi-label">Total</div></div>
+            <div class="kpi"><div class="kpi-val red">${s.open}</div><div class="kpi-label">Open</div></div>
+            <div class="kpi"><div class="kpi-val green">${s.completed + s.closed}</div><div class="kpi-label">Done</div></div>
+        </div>
+        <div class="card">
+            <div class="card-title"><span class="material-icons-round">schedule</span> Recent Activity</div>
+            ${act.map(a => `
+                <div class="act-item" data-task="${a.task_id}">
+                    <div class="act-icon ${actClass(a.action)}"><span class="material-icons-round">${actIcon(a.action)}</span></div>
+                    <div>
+                        <div class="act-text">${actText(a)}</div>
+                        <div class="act-time">${timeAgo(a.timestamp)}</div>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+    el.querySelectorAll('.act-item').forEach(item => {
+        item.addEventListener('click', () => showDetail(item.dataset.task));
+    });
+}
+
+function actClass(a) { return { assign:'new', complete:'complete', approve:'approve', other:'comment' }[a] || 'new'; }
+function actIcon(a) { return { assign:'add_circle', complete:'check_circle', approve:'verified', other:'chat_bubble' }[a] || 'info'; }
+function actText(a) {
+    const n = `<strong>${a.user_name}</strong>`;
+    if (a.action === 'assign') return `${n} submitted -- ${a.subject}`;
+    if (a.action === 'complete') return `${n} completed -- ${a.subject}`;
+    if (a.action === 'approve') return `${n} approved -- ${a.subject}`;
+    return `${n} commented on ${a.subject}`;
+}
+
+// ============================================================
+// Requests list
+// ============================================================
+function renderRequests() {
+    const el = document.getElementById('view-requests');
+    const counts = {
+        all: DATA.requests.length,
+        open: DATA.requests.filter(r => r.derived_status === 'Open').length,
+        in_progress: DATA.requests.filter(r => r.derived_status === 'In Progress').length,
+        done: DATA.requests.filter(r => r.derived_status === 'Completed' || r.derived_status === 'Closed').length,
+    };
+
+    let filtered = DATA.requests;
+    if (currentFilter === 'open') filtered = filtered.filter(r => r.derived_status === 'Open');
+    else if (currentFilter === 'in_progress') filtered = filtered.filter(r => r.derived_status === 'In Progress');
+    else if (currentFilter === 'done') filtered = filtered.filter(r => r.derived_status === 'Completed' || r.derived_status === 'Closed');
+    if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        filtered = filtered.filter(r => (r.subject||'').toLowerCase().includes(q) || (r.building||'').toLowerCase().includes(q));
+    }
+
+    el.innerHTML = `
+        <input class="search" placeholder="Search subject, building..." value="${searchQuery}">
+        <div class="pills">
+            <button class="pill ${currentFilter==='all'?'active':''}" data-f="all">All (${counts.all})</button>
+            <button class="pill ${currentFilter==='open'?'active':''}" data-f="open">Open (${counts.open})</button>
+            <button class="pill ${currentFilter==='in_progress'?'active':''}" data-f="in_progress">In Prog (${counts.in_progress})</button>
+            <button class="pill ${currentFilter==='done'?'active':''}" data-f="done">Done (${counts.done})</button>
+        </div>
+        <div class="card" style="padding:0">
+            ${filtered.map(r => {
+                const prCls = (r.priority||'').toLowerCase().includes('red') ? 'red' : (r.priority||'').toLowerCase().includes('green') ? 'green' : 'na';
+                const stCls = r.derived_status.toLowerCase().replace(' ','-');
+                const assignLabel = r.local_assignee_name
+                    ? `<span class="assign-badge assigned">${r.local_assignee_name.split(' ')[0]}</span>`
+                    : `<span class="assign-badge">Unassigned</span>`;
+                return `
+                    <div class="req-item" data-task="${r.task_id}">
+                        <span class="req-dot ${prCls}"></span>
+                        <div class="req-info">
+                            <div class="req-subject">${r.subject}</div>
+                            <div class="req-meta">${r.building || ''} &middot; ${assignLabel}</div>
+                        </div>
+                        <span class="badge ${stCls}">${r.derived_status}</span>
+                    </div>`;
+            }).join('')}
+        </div>
+    `;
+
+    el.querySelector('.search').addEventListener('input', e => { searchQuery = e.target.value; renderRequests(); });
+    el.querySelectorAll('.pill').forEach(p => p.addEventListener('click', () => { currentFilter = p.dataset.f; renderRequests(); }));
+    el.querySelectorAll('.req-item').forEach(item => item.addEventListener('click', () => showDetail(item.dataset.task)));
+}
+
+// ============================================================
+// Detail
+// ============================================================
+function showDetail(taskId) {
+    const r = DATA.details[taskId];
+    if (!r) return;
+    currentView = 'detail';
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    ['dashboard','requests','detail','team'].forEach(v =>
+        document.getElementById('view-'+v).classList.toggle('hidden', v !== 'detail')
+    );
+
+    const team = DATA.teamConfig?.members || [];
+    const stOpts = ['Open','In Progress','Completed','Closed'];
+    const isMovein = (r.sim_type||'').toLowerCase().includes('move');
+    const cf = r.custom_fields || {};
+
+    const el = document.getElementById('view-detail');
+    el.innerHTML = `
+        <button class="detail-back" id="back-btn"><span class="material-icons-round">arrow_back</span> Back</button>
+        <div class="detail-title">${r.subject}</div>
+        <div class="detail-meta">${r.sim_type || r.type} &middot; ${r.building || ''} &middot; ${fmtDate(r.created)}</div>
+
+        <div class="controls">
+            <div class="ctrl-group">
+                <span class="ctrl-label">Assigned to</span>
+                <select class="ctrl-select" id="assign-sel">
+                    <option value="" ${!r.local_assignee_email?'selected':''}>Unassigned</option>
+                    ${team.map(m => `<option value="${m.email}" ${r.local_assignee_email===m.email?'selected':''}>${m.name}</option>`).join('')}
+                </select>
+            </div>
+            <div class="ctrl-group">
+                <span class="ctrl-label">Status</span>
+                <select class="ctrl-select" id="status-sel">
+                    ${stOpts.map(s => `<option value="${s}" ${r.derived_status===s?'selected':''}>${s}</option>`).join('')}
+                </select>
+            </div>
+        </div>
+
+        ${r.deep_link ? `<a href="${r.deep_link}" target="_blank" class="dalux-btn"><span class="material-icons-round" style="font-size:16px">open_in_new</span> Open in Dalux</a>` : ''}
+
+        <div class="card" style="margin-top:12px">
+            <div class="card-title">Details</div>
+            <div class="field-grid">
+                <div><div class="field-label">Request Type</div><div class="field-value">${r.sim_type||'N/A'}</div></div>
+                <div><div class="field-label">Priority</div><div class="field-value">${r.priority||'N/A'}</div></div>
+                <div><div class="field-label">Building</div><div class="field-value">${r.building||'N/A'}</div></div>
+                ${isMovein ? `
+                    <div><div class="field-label">Equipment</div><div class="field-value">${cf['Equipment moving in? (Name or Element ID)']||'N/A'}</div></div>
+                    <div><div class="field-label">Move-in Date</div><div class="field-value">${cf['Move-in Date']||'N/A'}</div></div>
+                    <div><div class="field-label">Lifting Equipment</div><div class="field-value">${cf['LIfting Equipment Used']||'N/A'}</div></div>
+                ` : `
+                    <div><div class="field-label">Start Date</div><div class="field-value">${cf['4D SIM Start Date']||'N/A'}</div></div>
+                    <div><div class="field-label">End Date</div><div class="field-value">${cf['4D SIM End Date']||'N/A'}</div></div>
+                    <div><div class="field-label">Schedule</div><div class="field-value">${cf['Schedule']||'N/A'}</div></div>
+                `}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">People</div>
+            <div class="person">
+                <div class="avatar" style="background:var(--blue)">${initials(r.requester_name)}</div>
+                <div><div style="font-weight:600">${r.requester_name}</div><div style="font-size:12px;color:var(--concrete)">Requester</div></div>
+            </div>
+            <div class="person">
+                <div class="avatar" style="background:var(--copper)">${initials(r.assignee_name)}</div>
+                <div><div style="font-weight:600">${r.assignee_name}</div><div style="font-size:12px;color:var(--concrete)">Dalux Responsible</div></div>
+            </div>
+            ${r.local_assignee_name ? `
+            <div class="person">
+                <div class="avatar" style="background:var(--heather)">${initials(r.local_assignee_name)}</div>
+                <div><div style="font-weight:600">${r.local_assignee_name}</div><div style="font-size:12px;color:var(--concrete)">4D Team Assigned</div></div>
+            </div>` : ''}
+        </div>
+
+        <div class="card">
+            <div class="card-title">Timeline</div>
+            ${(r.timeline||[]).map(e => `
+                <div class="tl-item">
+                    <div class="tl-dot ${e.action}"></div>
+                    <div>
+                        <div class="tl-text"><strong>${e.user_name}</strong> ${tlText(e)}</div>
+                        <div class="tl-time">${fmtDateTime(e.timestamp)}</div>
+                    </div>
+                </div>
+            `).join('') || '<p style="color:var(--concrete);font-size:13px">No activity</p>'}
+        </div>
+    `;
+
+    document.getElementById('back-btn').addEventListener('click', () => showView('requests'));
+
+    document.getElementById('assign-sel').addEventListener('change', (e) => {
+        const email = e.target.value || null;
+        applyAssignment(taskId, email);
+        saveOverrides();
+        if (email) {
+            const name = team.find(m => m.email === email)?.name || email;
+            notify('Assigned: ' + r.subject, name + ' has been assigned to this request.', taskId);
+        }
+        showDetail(taskId);
+    });
+
+    document.getElementById('status-sel').addEventListener('change', (e) => {
+        applyStatus(taskId, e.target.value);
+        saveOverrides();
+        showDetail(taskId);
+    });
+}
+
+function tlText(e) {
+    if (e.action === 'assign') return e.status === 'Open' ? 'created the request' : 'was assigned';
+    if (e.action === 'complete') return 'completed the simulation';
+    if (e.action === 'approve') return 'approved and closed';
+    return 'commented';
+}
+
+// ============================================================
+// Team
+// ============================================================
+function renderTeam() {
+    const team = DATA.teamConfig?.members || [];
+    // Compute workload from data
+    const counts = {};
+    team.forEach(m => counts[m.email] = 0);
+    DATA.requests.forEach(r => {
+        if (r.derived_status === 'Closed') return;
+        const a = r.local_assignee_email || r.assignee_email;
+        if (a && counts[a] !== undefined) counts[a]++;
+    });
+    const max = Math.max(...Object.values(counts), 1);
+    const colors = ['var(--blue)', 'var(--copper)', 'var(--clay)', 'var(--heather)'];
+
+    document.getElementById('view-team').innerHTML = `
+        <div class="card">
+            <div class="card-title"><span class="material-icons-round">group</span> 4D Team Workload</div>
+            ${team.map((m, i) => `
+                <div class="team-card">
+                    <div class="avatar" style="background:${colors[i%colors.length]}">${initials(m.name)}</div>
+                    <span class="team-name">${m.name}</span>
+                    <div class="team-bar-bg"><div class="team-bar" style="width:${Math.round((counts[m.email]||0)/max*100)}%"></div></div>
+                    <span class="team-count">${counts[m.email]||0}</span>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+// ============================================================
+// Overrides (localStorage)
+// ============================================================
+function applyAssignment(taskId, email) {
+    const team = DATA.teamConfig?.members || [];
+    const member = email ? team.find(m => m.email === email) : null;
+    const req = DATA.requests.find(r => r.task_id === taskId);
+    if (req) {
+        req.local_assignee_email = email;
+        req.local_assignee_name = member?.name || null;
+    }
+    if (DATA.details[taskId]) {
+        DATA.details[taskId].local_assignee_email = email;
+        DATA.details[taskId].local_assignee_name = member?.name || null;
+    }
+}
+
+function applyStatus(taskId, status) {
+    const req = DATA.requests.find(r => r.task_id === taskId);
+    if (req) req.derived_status = status;
+    if (DATA.details[taskId]) DATA.details[taskId].derived_status = status;
+    // Recompute stats
+    const s = DATA.dashboard.stats;
+    s.open = DATA.requests.filter(r => r.derived_status === 'Open').length;
+    s.in_progress = DATA.requests.filter(r => r.derived_status === 'In Progress').length;
+    s.completed = DATA.requests.filter(r => r.derived_status === 'Completed').length;
+    s.closed = DATA.requests.filter(r => r.derived_status === 'Closed').length;
+}
+
+function saveOverrides() {
+    const assignments = {};
+    const statuses = {};
+    DATA.requests.forEach(r => {
+        if (r.local_assignee_email) assignments[r.task_id] = r.local_assignee_email;
+    });
+    // Only save non-default statuses (we don't know the original, so save all)
+    localStorage.setItem('4d-overrides', JSON.stringify({ assignments, statuses }));
+}
+
+// ============================================================
+// Notifications
+// ============================================================
+function notify(title, body, tag) {
+    // Show in-app banner
+    const banner = document.getElementById('notif-banner');
+    banner.textContent = title;
+    banner.classList.add('show');
+    setTimeout(() => banner.classList.remove('show'), 3000);
+
+    // Push notification via service worker
+    if (swReg?.active && Notification.permission === 'granted') {
+        swReg.active.postMessage({ type: 'NOTIFY', title, body, tag });
+    } else if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(title, { body, icon: './icon-192.svg' });
+    }
+}
+
+// ============================================================
+// Helpers
+// ============================================================
+function initials(name) { return name ? name.split(' ').map(p=>p[0]).join('').toUpperCase().slice(0,2) : '?'; }
+function fmtDate(d) { if (!d) return ''; const dt = new Date(d); return isNaN(dt) ? d : dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+function fmtDateTime(d) { if (!d) return ''; const dt = new Date(d); return dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }
+function timeAgo(ts) {
+    const ms = Date.now() - new Date(ts);
+    const m = Math.floor(ms/60000), h = Math.floor(ms/3600000), d = Math.floor(ms/86400000);
+    if (m < 60) return m + 'm ago';
+    if (h < 24) return h + 'h ago';
+    if (d < 7) return d + 'd ago';
+    return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+}
+</script>
+</body>
+</html>
